@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-navy-dark: #0B0E14;
+  --color-navy-deep: #111827;
+  --color-accent-glow: #A855F7;
+  --color-text-primary: #F8FAFC;
+  --color-text-muted: #94A3B8;
+
+  --animate-spin-slow: spin 8s linear infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-navy-dark text-text-primary font-sans antialiased selection:bg-accent-glow/30;
+    scroll-behavior: smooth;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white font-bold;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 12px;
+  }
+
+  .glass-card {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 12px;
+    @apply transition-all duration-300;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+  }
+
+  .accent-border {
+    border-left: 3px solid #A855F7;
+  }
+
+  .muted-text {
+    @apply text-text-muted;
+  }
+
+  .nav-item {
+    @apply transition-all duration-300 cursor-pointer p-2 rounded-lg;
+  }
+
+  .nav-item:hover {
+    background: rgba(168, 85, 247, 0.1);
+    @apply text-accent-glow;
+  }
+}
